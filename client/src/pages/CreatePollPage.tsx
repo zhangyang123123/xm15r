@@ -41,6 +41,7 @@ export default function CreatePollPage() {
     { label: '', emoji: '' },
     { label: '', emoji: '' },
   ]);
+  const [selectedOptionIndex, setSelectedOptionIndex] = useState<number>(0);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState<{ pollId: string; creatorToken: string } | null>(null);
 
@@ -283,6 +284,8 @@ export default function CreatePollPage() {
                 type="text"
                 className="emoji-input"
                 value={opt.emoji}
+                onClick={() => setSelectedOptionIndex(idx)}
+                onFocus={() => setSelectedOptionIndex(idx)}
                 onChange={(e) => updateOption(idx, 'emoji', e.target.value.slice(0, 2))}
                 placeholder="😀"
               />
@@ -316,9 +319,7 @@ export default function CreatePollPage() {
                   className="btn-secondary btn-sm"
                   style={{ padding: '4px 10px', fontSize: 18 }}
                   onClick={() => {
-                    const lastEmpty = options.findIndex((o) => !o.label);
-                    const target = lastEmpty === -1 ? options.length - 1 : lastEmpty;
-                    updateOption(target, 'emoji', emoji);
+                    updateOption(selectedOptionIndex, 'emoji', emoji);
                   }}
                 >
                   {emoji || '清除'}

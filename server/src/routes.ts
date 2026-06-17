@@ -309,12 +309,18 @@ router.get('/polls/:id/export', (req: Request, res: Response) => {
     }
 
     csvRows.push('');
+    function formatDateTime(dateStr: string): string {
+      const d = new Date(dateStr);
+      const pad = (n: number) => n.toString().padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
     csvRows.push(['投票标题', escapeCsv(poll.title)].join(','));
     csvRows.push(['投票类型', poll.poll_type === 'single' ? '单选' : `多选（最多选 ${poll.max_choices} 项）`].join(','));
     csvRows.push(['总票数', totalVotes.toString()].join(','));
-    csvRows.push(['创建时间', poll.created_at].join(','));
+    csvRows.push(['创建时间', formatDateTime(poll.created_at)].join(','));
     if (poll.expires_at) {
-      csvRows.push(['截止时间', poll.expires_at].join(','));
+      csvRows.push(['截止时间', formatDateTime(poll.expires_at)].join(','));
     }
 
     const csvContent = csvRows.join('\r\n');
